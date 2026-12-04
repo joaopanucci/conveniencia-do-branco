@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conveniência do Branco | Cardápio e espaço para festas</title>
+  <meta name="description" content="Monte seu pedido e envie pelo WhatsApp. Espaço para festas na Av. Aracruz, Parque dos Novos Estados.">
+  <!-- Demonstração: remova a linha abaixo só depois que o dono aprovar. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <meta property="og:title" content="Conveniência do Branco | Cardápio e espaço para festas">
+  <meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp. Espaço para festas na Av. Aracruz, Parque dos Novos Estados.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://conveniencia.appacho.com/">
+  <meta property="og:image" content="https://conveniencia.appacho.com/assets/compartilhar.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="cardapio.js" defer></script>
+  <script src="comanda.js" defer></script>
+</head>
+<body data-name="Conveniência do Branco" data-whats="556732227452">
+  <!-- Aviso de demonstração: remova depois da aprovação do dono. -->
+  <p class="demo">Site de demonstração, ainda não oficial. Fotos ilustrativas.</p>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path fill="#fff" d="M18 6h4v7q0 3 3 6 2 2 2 5v9q0 2-2 2H15q-2 0-2-2v-9q0-3 2-5 3-3 3-6Z"/><rect x="13" y="22" width="14" height="7" fill="#ffd200"/></svg><span>Conveniência<br>do Branco</span></a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <nav id="nav"><a href="#cardapio">Cardápio</a><a href="#espaco">Alugar o espaço</a><a href="#local">Onde fica</a><a href="tel:+556732227452">(67) 3222-7452</a></nav>
+</div></header>
+<main id="inicio">
+<section class="front">
+  <div class="sign"><h1>Cerveja gelada, gelo e carvão.</h1><p>Monte o pedido aqui e mande pronto no WhatsApp. Na Av. Aracruz, 1288.</p>
+    <div class="go"><a class="yellow" href="#cardapio">Abrir o cardápio</a><a href="#espaco">Alugar para festa</a></div></div>
+  <img src="https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&amp;fit=crop&amp;w=1200&amp;q=75" alt="Copo de cerveja gelada">
+</section>
+<section id="cardapio" class="wrap menu-area">
+  <header><h2>Cardápio</h2><p>Itens de exemplo. Preços e estoque são confirmados no atendimento.</p></header>
+  <div class="order">
+    <div id="cardapio-lista"><noscript><p>Ative o JavaScript ou ligue (67) 3222-7452.</p></noscript></div>
+    <form id="comanda" class="receipt">
+      <h3>Sua comanda</h3><ul id="comanda-linhas"></ul><p id="comanda-total"></p>
+      <label>Nome<input name="cliente" required maxlength="80" autocomplete="name"></label>
+      <label>Como quer receber<select name="modo"><option>Vou buscar</option><option>Quero saber se entregam</option></select></label>
+      <label>Observação<input name="obs" maxlength="200" placeholder="Marca preferida, horário..."></label>
+      <label class="age" id="maior-linha" hidden><input type="checkbox" id="maior"> Tenho 18 anos ou mais</label>
+      <button type="submit">Enviar pedido no WhatsApp</button>
+      <p id="comanda-aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<button id="barra" type="button" hidden></button>
+<section id="espaco" class="rent"><div class="wrap">
+  <header><h2>Faça sua festa aqui</h2><p>Escolha o dia. A data fica segurada por 24 horas depois que o responsável confirmar o pedido, e vale mediante pagamento.</p></header>
+  <div class="booking-grid"><div class="cal"><div class="cal-top"><span id="cal-month" aria-live="polite"></span><div><button id="prev-month" type="button" aria-label="Mês anterior">‹</button><button id="next-month" type="button" aria-label="Próximo mês">›</button></div></div>
+<div class="cal-week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div id="cal-days" class="cal-days" role="group" aria-label="Datas"></div>
+<ul class="legend"><li><i></i>Para consulta</li><li><i class="hold"></i>Pré-reservada</li><li><i class="busy"></i>Reservada</li></ul></div><form id="booking-form"><p id="selected-date" aria-live="polite">Selecione uma data no calendário</p><div class="fields">
+<label>Seu nome<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Seu WhatsApp<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Informe DDD e número" placeholder="(67) 90000-0000"></label>
+<label>Ocasião<select name="type" required><option value="">Selecione</option><option>Aniversário</option><option>Resenha com amigos</option><option>Dia de jogo</option><option>Confraternização</option><option>Outra</option></select></label>
+<label>Quantas pessoas<input name="guests" type="number" min="1" max="9999" inputmode="numeric" required></label>
+<label class="full">Algo mais? (opcional)<textarea name="message" maxlength="600" rows="3"></textarea></label></div>
+<button class="send" type="submit">Pedir essa data</button><p id="form-status" role="status" aria-live="polite"></p>
+<p class="fine">É um pedido de pré-reserva, não uma confirmação. O site não guarda seus dados.</p></form></div>
+</div></section>
+<section id="gallery" class="wrap strip"><h2>No clima</h2><p id="gallery-note">Fotos ilustrativas, não são do local.</p><div id="gallery-grid">
+  <figure><img src="https://images.unsplash.com/photo-1513309914637-65c20a5962e1?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Brinde com canecas" loading="lazy"></figure>
+  <figure><img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Amigos brindando" loading="lazy"></figure>
+  <figure><img src="https://images.unsplash.com/photo-1767023447884-e809b3620c16?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Garrafas na prateleira" loading="lazy"></figure>
+</div></section>
+<section id="local" class="wrap where"><div><h2>Onde fica</h2><address id="address">Av. Aracruz, 1288 - Parque dos Novos Estados, Campo Grande - MS, 79034-450</address><p><a href="tel:+556732227452">(67) 3222-7452</a></p>
+  <p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Conveni%C3%AAncia+do+Branco%2C+Av.+Aracruz%2C+1288+-+Parque+dos+Novos+Estados%2C+Campo+Grande+-+MS%2C+79034-450" target="_blank" rel="noopener">Como chegar</a><button id="copy-address" type="button">Copiar endereço</button><a href="https://wa.me/556732227452?text=Ol%C3%A1%21%20Vi%20o%20site%20de%20demonstra%C3%A7%C3%A3o%20de%20Conveni%C3%AAncia%20do%20Branco%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a></p></div><iframe title="Mapa de Conveniência do Branco" src="https://www.google.com/maps?q=Conveni%C3%AAncia+do+Branco%2C+Av.+Aracruz%2C+1288+-+Parque+dos+Novos+Estados%2C+Campo+Grande+-+MS%2C+79034-450&amp;z=15&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" height="380"></iframe></section>
+</main>
+<footer><div class="wrap">Conveniência do Branco. Beba com moderação. Venda de bebida alcoólica proibida para menores de 18 anos.</div></footer>
+
+
+</body>
+</html>
